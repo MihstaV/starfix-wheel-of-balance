@@ -9,6 +9,21 @@
 
 *A mobile PWA for an online wellbeing school: a self-assessment quiz draws a "wheel of balance" across eight life areas and builds a personal step-by-step route of free practices and paid materials. Closed-source commercial project; this repository is a case study only.*
 
+### Technical SEO in this project
+
+The app itself is a single-page app with `#/` routes that search engines cannot index, so I added
+server-rendered landing pages for search, ads and social traffic:
+
+- **Server-side HTML** for the main landing and one page per life area (`/koleso-balansa`, `/sfery/<area>`),
+  no JavaScript needed to read them; copy is edited by the client in the admin panel.
+- **Per-page meta:** `<title>` (separate SEO title), meta description, `rel="canonical"`,
+  Open Graph and Twitter cards with a generated 1200×630 share image.
+- **Index control:** unfinished pages return 404 and stay out of the sitemap; admin previews are served
+  with `noindex` and `no-store`.
+- **Dynamic `sitemap.xml`** with `lastmod` built from the database; `robots.txt` closes service API routes.
+- **Speed and caching:** edge caching of rendered pages, long-lived immutable caching of fonts,
+  a real 404 page with the correct status code.
+
 ## Путь пользователя
 
 ```
@@ -31,7 +46,10 @@
   ссылки на платные записи отделены от публичных карточек материалов.
 - **Админка:** весь контент (вопросы, сферы, маршруты, продукты, аффирмации) редактирует заказчик без разработчика;
   режим «Предпросмотр» прячет от пользователей неготовое.
-- **Напоминания** в Telegram по расписанию, посадочные страницы с серверной сборкой HTML и картой сайта.
+- **Технический SEO:** посадочные страницы с серверной сборкой HTML (приложение на `#/`-адресах поисковики не видят),
+  title, description, canonical, Open Graph, `noindex` для черновиков, динамическая карта сайта с `lastmod`,
+  robots.txt, кэширование на CDN.
+- **Напоминания** в Telegram по расписанию.
 - **Инфраструктура:** Cloudflare Pages + Functions; подготовлен переезд на свой сервер
   (Node, Docker, Caddy с HTTPS) без дублирования кода.
 - **Тесты:** проверка правил Firestore и сценариев на эмуляторе.
